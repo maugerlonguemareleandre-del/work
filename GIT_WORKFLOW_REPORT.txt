@@ -1,0 +1,204 @@
+
+GIT WORKFLOW - HELLO PROJECT REPORT
+Zone01 Rouen
+
+======================================================================
+CONTRIBUTEUR
+======================================================================
+Leandre Mauger
+
+======================================================================
+DESCRIPTION DU PROJET
+======================================================================
+Ce projet est un exercice complet de Git visant à simuler un workflow
+de développement réel.
+
+Il couvre :
+- création et modification de fichiers
+- gestion des branches
+- résolution de conflits
+- rebase et merge
+- gestion des tags
+- utilisation de dépôts distants
+- clonage et synchronisation
+- analyse de l’historique Git
+
+L’objectif est de démontrer une maîtrise complète de Git dans un
+contexte multi-branches et multi-repositories.
+
+======================================================================
+PREREQUIS
+======================================================================
+Git installé (version 2.x ou supérieure)
+Terminal Linux / WSL
+Bash
+
+Vérification :
+git --version
+bash --version
+
+======================================================================
+CONFIGURATION GIT
+======================================================================
+git config --global user.name "Leandre"
+git config --global user.email "leandre@email.com"
+
+======================================================================
+INITIALISATION DU PROJET
+======================================================================
+git init hello
+cd hello
+
+Création du fichier :
+echo "Hello, World" > hello.sh
+
+Premier commit :
+git add hello.sh
+git commit -m "feat: initial hello world"
+
+======================================================================
+MODIFICATIONS SUCCESSIVES
+======================================================================
+Modification du script :
+echo "Hello, $1"
+
+Puis version finale :
+name=${1:-"World"}
+echo "Hello, $name"
+
+======================================================================
+COMMITS SEPARÉS
+======================================================================
+- ajout commentaire
+- modification logique du script
+
+======================================================================
+BRANCHES
+======================================================================
+Création branche greet :
+git branch greet
+git checkout greet
+
+Création fichier greeter.sh :
+function Greeter() {
+    echo "Hello, $1"
+}
+
+Modification hello.sh :
+source lib/greeter.sh
+name="$1"
+[ -z "$name" ] && name="World"
+Greeter "$name"
+
+======================================================================
+MERGE MASTER → GREET
+======================================================================
+git checkout greet
+git merge master
+
+======================================================================
+CONFLIT
+======================================================================
+Conflit sur lib/hello.sh lors d’un merge.
+
+Résolution :
+- édition manuelle du fichier
+- conservation des deux versions
+- git add lib/hello.sh
+- git commit
+
+======================================================================
+REBASE
+======================================================================
+git rebase master
+
+Résolution de conflit puis :
+git add lib/hello.sh
+git rebase --continue
+
+======================================================================
+MERGE FINAL
+======================================================================
+git checkout master
+git merge greet
+
+======================================================================
+TAGS
+======================================================================
+git tag v1
+git tag v1-beta
+git tag oops
+
+Push :
+git push shared --tags
+
+======================================================================
+DEPOT DISTANT (BARE)
+======================================================================
+git init --bare hello.git
+git remote add shared ../hello.git
+git push shared --all
+
+======================================================================
+CLONE ET TRACKING
+======================================================================
+git clone hello.git cloned_hello
+git checkout -b tracking origin/greet
+git push origin tracking
+
+======================================================================
+SYNCHRONISATION
+======================================================================
+git fetch origin
+git pull
+
+======================================================================
+DEUXIEME CLONE
+======================================================================
+git clone hello.git cloned_from_bare
+git fetch
+git log --oneline --graph --all
+
+======================================================================
+STRATEGIE DE BRANCHES
+======================================================================
+master    : version stable
+greet     : refactor hello world
+tracking  : suivi remote
+backup    : sauvegarde de travail
+
+======================================================================
+COMMANDES UTILISEES
+======================================================================
+git init
+git add
+git commit
+git branch
+git checkout
+git merge
+git rebase
+git tag
+git remote
+git push
+git fetch
+git pull
+git clone
+git log
+
+======================================================================
+CONFLITS ET RESOLUTION
+======================================================================
+Conflits résolus manuellement lors de merge et rebase.
+Compréhension de la différence entre fusion et rebase démontrée.
+
+======================================================================
+CONCLUSION
+======================================================================
+Ce projet démontre la maîtrise complète du workflow Git :
+- gestion des branches
+- résolution de conflits
+- synchronisation distante
+- versioning avec tags
+- historique propre et lisible
+
+Projet réalisé dans un contexte pédagogique Zone01.
